@@ -1,0 +1,78 @@
+@use 'variaveis';
+@use 'mixins';
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: variaveis.$espacamento-p 5%;
+    background: variaveis.$cor-escura;
+
+    &__logo {
+        color: rgb(201,15,15);
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    &__menu {
+        display: flex;
+        list-style: none;
+        gap: 1.5rem;
+    }
+
+    &__link {
+        color: rgb(221,28,28);
+        text-decoration: none;
+        transition: .3s;
+
+        &:hover {
+            color: variaveis.$cor-hover;
+        }
+    }
+}
+
+.banner {
+    @include mixins.flex-center;
+    flex-direction: column;
+    height: 80vh;
+    padding: variaveis.$espacamento-m;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        variaveis.$cor-primaria,
+        variaveis.$cor-secundaria
+    );
+    color: rgba(255,255,255,.9);
+
+    &__conteudo {
+        max-width: 800px;
+    }
+
+    &__titulo {
+        font-size: clamp(1rem, 4vw, 3rem);
+
+        // operador matemático
+        margin-bottom: variaveis.$espacamento-m / 2;
+    }
+
+    &__texto {
+        font-size: 1.65rem;
+    }
+}
+
+.secao {
+    padding: variaveis.$espacamento-g 8%;
+
+    &__titulo {
+        text-align: center;
+        margin-bottom: variaveis.$espacamento-m;
+        color: variaveis.$cor-escura;
+    }
+}
+
+.rodape {
+    text-align: center;
+    padding: variaveis.$espacamento-m;
+    background: variaveis.$cor-escura;
+    color: variaveis.$cor-branca;
+}
